@@ -1,7 +1,7 @@
 # cross-platform version of: os.startfile()
 
 import os, sys, subprocess
-import distutils.spawn
+import shutil
 from six import string_types
 
 def start(input_str, application='', quiet=True):
@@ -34,7 +34,7 @@ def start(input_str, application='', quiet=True):
 			run('start', '', application, input_str)
 	else:
 		if application == '':
-			application = distutils.spawn.find_executable("xdg-open") # default to system installation of xdg-open
+			application = shutil.which("xdg-open") # default to system installation of xdg-open
 			if application is None:
 				raise RuntimeWarning('xdg-open not found, fallback to bundled version')
 				application = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'vendor', 'xdg-open')
